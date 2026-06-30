@@ -1,0 +1,10 @@
+<li>
+    <span>{{task.title}} - {{task.priority}}</span>
+    @if (task.completed) {
+        <span>✓</span>
+        <!-- <button (click)="onToggleComplete()">Toggle Complete</button> -->
+    } @else { 
+        <button (click)="onToggleComplete()">Done</button>
+    }
+</li>
+

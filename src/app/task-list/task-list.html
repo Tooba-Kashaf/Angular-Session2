@@ -1,0 +1,24 @@
+<div>
+  <input
+    type="text"
+    [(ngModel)]="newTaskTitle"
+    (keyup.enter)="addTask()"
+    placeholder="Add a new task..."
+  />
+  <button (click)="addTask()">Add</button>
+</div>
+
+
+
+@if (tasks.length> 0){
+    <ul>
+        @for (task of tasks; track task.id) {
+            <app-task-item
+            [task]="task"
+        (toggleComplete)="onToggleComplete($event)"
+      />
+        }
+    </ul>
+} @else {
+    <p>No tasks available.</p>
+}
